@@ -1,47 +1,40 @@
-
-/*
-Declaración de la Función asíncrona
-function suma(arg1, arg2) { //cuerpo de la función
-  let a = arg*5;
-  let b = arg*45;
-  return a + b ;
-}
-
-// Llamada a la función (param1, param2)
-getServicios(3, 56)
-*/
-
+// 1. DEFINICIÓN: Creamos la función asíncrona (no se ejecuta hasta que la llamemos abajo)
 async function cargarServicios() {
-  // fetch --> leer archvo o llamada API
-  //fetch('https://www.pccomponentes/ordenadores/portatiles') //idem petición o llamada API
-  // el fetch es una promesa (datos que vendrán). El código se BLOQUEA
-  //y se reciben en el then
-  fetch('./data/servicios.json') //idem petición a la API (BD)
-  .then( response => response.json() ) //convierte la respuesta en un objeto JS
-  .then (servicios => { //función anónima de flecha que recibe el objeto JS
-    // 1. Datos a inyectar en el DOM
-    console.log(servicios);
-    // 2. catalogo --> donde (elemento html) inyectar los datos
-    const catalogo = document.getElementById('servicios');
-    // 3. Recorro el array de servicios y por cada servicio creo un elemento html
-    // Cómo inyecto
-    servicios.forEach(servicio => {
-      // Crear <article></article>
-      const card = document.createElement('article')
-      console.log(card);
-      card.innerHTML =
-        `
-            <figure>
-              <img src=${servicio.imagen} />
-            </figure>
-            <div>
-              <h2>$(servicio.imagen)</h2>
-              <p class="texto">$(servicio.descripcion)</p>
-            </div>
-        `;
-      catalogo.appendChild(card);
-    })
-  })
+
+  // 2. PETICIÓN: Leemos el archivo JSON local (la ruta es relativa al index.html)
+  fetch('./data/servicios.json')
+
+    // 3. CONVERSIÓN: Transformamos la respuesta recibida en datos que JS entiende (array de objetos)
+    .then(response => response.json())
+
+    // 4. MANIPULACIÓN: Ya tenemos la lista 'servicios' lista para recorrerla
+    .then(servicios => {
+
+      // Buscamos en el HTML el contenedor vacío donde irán las tarjetas
+      const catalogo = document.getElementById('servicios');
+
+      // Recorremos cada servicio del JSON uno por uno
+      servicios.forEach(servicio => {
+
+        // Creamos una etiqueta <article> nueva en memoria
+        const card = document.createElement('article');
+
+        // Rellenamos el HTML usando comillas invertidas (`) y llaves (${}) para las variables
+        card.innerHTML = `
+        <figure>
+          <img src="${servicio.imagen}" alt="${servicio.nombre}" />
+        </figure>
+        <div>
+          <h2>${servicio.nombre}</h2>
+          <p class="texto">${servicio.descripcion}</p>
+        </div>
+      `;
+
+        // Insertamos la tarjeta terminada dentro del <section id="servicios"> en la web
+        catalogo.appendChild(card);
+      });
+    });
 }
 
+// 5. EJECUCIÓN: Llamamos a la función para que arranque todo el proceso
 cargarServicios();

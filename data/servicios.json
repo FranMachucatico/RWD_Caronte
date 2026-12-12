@@ -1,0 +1,52 @@
+[
+  {
+    "imagen": "./img/logocuravalera.jpg",
+    "nombre": "Desarrollo Web",
+    "descripcion": "Diseño y programación de sitios web corporativos y a medida."
+  },
+  {
+    "imagen": "./img/logocuravalera.jpg",
+    "nombre": "Administración de Sistemas",
+    "descripcion": "Gestión, mantenimiento y optimización de servidores Linux y Windows."
+  },
+  {
+    "imagen": "./img/logocuravalera.jpg",
+    "nombre": "Ciberseguridad",
+    "descripcion": "Auditorías de seguridad, cortafuegos y protección de infraestructuras."
+  },
+  {
+    "imagen": "./img/logocuravalera.jpg",
+    "nombre": "Formación Técnica",
+    "descripcion": "Cursos especializados en programación, redes y herramientas IT."
+  },
+  {
+    "imagen": "./img/logocuravalera.jpg",
+    "nombre": "Cloud Computing",
+    "descripcion": "Migración a la nube, copias de seguridad automatizadas y virtualización."
+  },
+  {
+    "imagen": "./img/logocuravalera.jpg",
+    "nombre": "Soporte Técnico",
+    "descripcion": "Asistencia remota y presencial para resolución rápida de incidencias."
+  },
+  {
+    "imagen": "./img/logocuravalera.jpg",
+    "nombre": "Redes y Conectividad",
+    "descripcion": "Instalación y configuración de redes locales, VPN y cableado estructurado."
+  },
+  {
+    "imagen": "./img/logocuravalera.jpg",
+    "nombre": "Consultoría Tecnológica",
+    "descripcion": "Asesoramiento estratégico para digitalizar y mejorar tu empresa."
+  },
+  {
+    "imagen": "./img/logocuravalera.jpg",
+    "nombre": "Bases de Datos",
+    "descripcion": "Diseño, administración y optimización de bases de datos SQL y NoSQL."
+  },
+  {
+    "imagen": "./img/logocuravalera.jpg",
+    "nombre": "Aplicaciones Móviles",
+    "descripcion": "Desarrollo de apps multiplataforma adaptadas a las necesidades del cliente."
+  }
+]
