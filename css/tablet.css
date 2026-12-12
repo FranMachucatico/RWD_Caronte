@@ -1,0 +1,28 @@
+header nav#contacto {
+    display: flex;
+    flex-basis: 100vw;
+    gap: 0.2rem;
+    background-color: white;
+    color: black;
+}
+
+header nav#contacto a {
+    text-decoration: none;
+    color: black;
+}
+
+header nav#sociales a {
+    border: 0px;
+}
+
+header div#logo-titulo {
+    justify-content: center;
+}
+
+header i#menu {
+    display: none;
+}
+
+header nav#secciones a:first-child {
+    display: inline-flex;
+  }

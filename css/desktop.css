@@ -1,0 +1,8 @@
+
+header nav#sociales {
+    flex-basis: 50%;
+}
+
+header nav#contacto {
+    flex-basis: 50%;
+}
