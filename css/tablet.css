@@ -1,28 +1,50 @@
 header nav#contacto {
-    display: flex;
-    flex-basis: 100vw;
-    gap: 0.2rem;
-    background-color: white;
-    color: black;
+  display: flex;
+  order: 1;
+  flex-basis: 100%;
 }
 
-header nav#contacto a {
-    text-decoration: none;
-    color: black;
+header nav#sociales {
+  order: 2
 }
 
-header nav#sociales a {
-    border: 0px;
+header figure {
+  flex-basis: 30%;
 }
 
-header div#logo-titulo {
-    justify-content: center;
+header h1 {
+  flex-basis: 70%;
 }
 
 header i#menu {
-    display: none;
+  display: none;
 }
 
-header nav#secciones a:first-child {
-    display: inline-flex;
-  }
+header nav#secciones {
+  flex-direction: row-reverse;
+}
+
+header nav#secciones a:last-child {
+  display: flex;
+}
+
+header nav#secciones a {
+  flex-basis: 20%;
+  flex-direction: column-reverse;
+}
+
+header nav#secciones a i {
+  display: flex;
+}
+
+/* flex-conteiners */
+main section {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+/* flex-items */
+main section article {
+  flex-basis: 48%;
+}
