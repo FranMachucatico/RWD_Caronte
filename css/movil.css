@@ -5,6 +5,7 @@
 }
 
 header {
+  /* En móvil, los elementos de la cabecera se distribuyen en filas flexibles. */
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
@@ -22,7 +23,19 @@ header nav#sociales {
   background-color: white;
   flex-basis: 100%;
   order: 2;
-  ;
+}
+
+header nav#sociales a {
+  color: black;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+header nav#sociales {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
 }
 
 header nav#contacto {
@@ -39,15 +52,24 @@ header figure {
   order: 3;
 }
 
+header figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 header h1 {
   border: 1px solid black;
   padding: 10px;
   flex-basis: 80%;
   order: 4;
+  text-align: center;
 }
 
 header i#menu {
   display: flex;
+  color: white;
+  font-size: 20px;
   border: 1px solid black;
   padding: 10px;
   flex-basis: 10%;
@@ -61,7 +83,6 @@ header nav#secciones {
   order: 6;
   display: flex;
   flex-direction: column;
-
 }
 
 header nav#secciones a {
@@ -78,10 +99,8 @@ main {
   padding: 10px;
 }
 
-header nav#secciones a span {}
-
 header nav#secciones a i {
-  display: none;
+  display: flex;
 }
 
 header nav#secciones a:last-child {
@@ -104,9 +123,6 @@ main section article {
   border: 1px solid black;
   border-radius: 10px;
   box-shadow: 5px 3px;
-  /* flex-basis: 200px; */
-  /* no recuerdo si hay un atributo flex para especificar la dimension del eje secundario */
-  /* width: 500px;  */
 }
 
 main section article figure {
@@ -119,16 +135,17 @@ main section article figure img {
   border: 0px solid red;
 }
 
-main section article div.texto {
+/* La plantilla JavaScript crea un div sin clase y asigna .texto al párrafo. */
+main section article div {
   padding: 5px;
 }
 
-main section article .texto h2 {
+main section article div h2 {
   color: blue;
   font-weight: 300;
 }
 
-main section article .texto p {
+main section article p.texto {
   text-indent: .5cm;
   text-align: justify;
   line-height: 1.3;

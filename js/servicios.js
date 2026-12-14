@@ -1,26 +1,23 @@
-// 1. DEFINICIÓN: Creamos la función asíncrona (no se ejecuta hasta que la llamemos abajo)
+// Carga los datos del catálogo; cambia la ruta si el JSON se guarda en otra ubicación.
 async function cargarServicios() {
-
-  // 2. PETICIÓN: Leemos el archivo JSON local (la ruta es relativa al index.html)
+  // Esta ruta conecta el script con el JSON local y se resuelve desde index.html.
   fetch('./data/servicios.json')
-
-    // 3. CONVERSIÓN: Transformamos la respuesta recibida en datos que JS entiende (array de objetos)
+    // Convierte el contenido JSON en objetos que JavaScript puede recorrer.
     .then(response => response.json())
-
-    // 4. MANIPULACIÓN: Ya tenemos la lista 'servicios' lista para recorrerla
+    // Cada objeto servicio representa una tarjeta; los campos usados vienen del JSON.
     .then(servicios => {
 
-      // Buscamos en el HTML el contenedor vacío donde irán las tarjetas
+      // Cambia este identificador si el contenedor del catálogo tiene otro id en el HTML.
       const catalogo = document.getElementById('servicios');
 
-      // Recorremos cada servicio del JSON uno por uno
+      // Recorre los elementos recibidos y construye una tarjeta para cada servicio.
       servicios.forEach(servicio => {
 
-        // Creamos una etiqueta <article> nueva en memoria
-        const card = document.createElement('article');
+        // article agrupa el contenido independiente de una tarjeta.
+        const tarjeta = document.createElement('article');
 
-        // Rellenamos el HTML usando comillas invertidas (`) y llaves (${}) para las variables
-        card.innerHTML = `
+        // Los campos y las rutas de imagen proceden del JSON; sus rutas se resuelven desde index.html.
+        tarjeta.innerHTML = `
         <figure>
           <img src="${servicio.imagen}" alt="${servicio.nombre}" />
         </figure>
@@ -30,11 +27,11 @@ async function cargarServicios() {
         </div>
       `;
 
-        // Insertamos la tarjeta terminada dentro del <section id="servicios"> en la web
-        catalogo.appendChild(card);
+        // Inserta la tarjeta terminada dentro del catálogo seleccionado arriba.
+        catalogo.appendChild(tarjeta);
       });
     });
 }
 
-// 5. EJECUCIÓN: Llamamos a la función para que arranque todo el proceso
+// Ejecuta la carga una vez al procesar este archivo JavaScript.
 cargarServicios();

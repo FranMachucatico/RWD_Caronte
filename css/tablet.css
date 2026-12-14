@@ -1,3 +1,4 @@
+/* Desde 768 px se muestra el contacto y la navegación pasa a una fila. */
 header nav#contacto {
   display: flex;
   order: 1;
@@ -37,14 +38,13 @@ header nav#secciones a i {
   display: flex;
 }
 
-/* flex-conteiners */
+/* En tablet, las tarjetas ocupan dos columnas cuando hay espacio suficiente. */
 main section {
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: space-between;
 }
 
-/* flex-items */
 main section article {
   flex-basis: 48%;
 }

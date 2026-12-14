@@ -1,3 +1,4 @@
+/* En escritorio, contacto y redes comparten la fila superior. */
 header nav#sociales {
   flex-basis: 50%;
 }
@@ -7,5 +8,6 @@ header nav#contacto {
 }
 
 main section article {
+  /* El espacio deja sitio para tres tarjetas por fila. */
   flex-basis: 32.5%;
 }
